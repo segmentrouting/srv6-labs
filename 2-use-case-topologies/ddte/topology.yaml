@@ -1,0 +1,98 @@
+#      Topology
+#
+#                 r2--r3--r4
+#                /  \\  /   \
+#        h1 -- r1     X     r7 -- h2
+#                \   / \\    /
+#                 \_r5__r6_/
+#
+#      Flex-Algo 128 (delay, include-any red): all links
+#      Flex-Algo 129 (IGP, include-any green): the rg links
+#      Delays: 10us on the north ring and xrd01-xrd05 / xrd06-xrd07;
+#              500us on xrd02-xrd06 (both), xrd05-xrd04, xrd05-xrd06
+#
+
+name: ddte-7-node
+prefix: ""
+
+mgmt:
+  network: mgmt7
+  ipv4-subnet: 172.20.7.0/24
+
+topology:
+  nodes:
+    xrd01:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.201
+      startup-config: config/xrd01.cfg
+
+    xrd02:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.202
+      startup-config: config/xrd02.cfg
+
+    xrd03:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.203
+      startup-config: config/xrd03.cfg
+
+    xrd04:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.204
+      startup-config: config/xrd04.cfg
+
+    xrd05:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.205
+      startup-config: config/xrd05.cfg
+
+    xrd06:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.206
+      startup-config: config/xrd06.cfg
+
+    xrd07:
+      kind: cisco_xrd
+      image: ios-xr/xrd-control-plane:25.4.2
+      mgmt-ipv4: 172.20.7.207
+      startup-config: config/xrd07.cfg
+
+    h1:
+      kind: linux
+      image: iejalapeno/alpine-srv6:1.0
+      mgmt-ipv4: 172.20.7.101
+      exec:
+        - ip addr add 10.101.1.2/24 dev eth1
+        - ip addr add fc00:0:101:1::2/64 dev eth1
+        - ip route add 10.107.1.0/24 via 10.101.1.1
+        - ip -6 route add default via fc00:0:101:1::1 dev eth1
+
+    h2:
+      kind: linux
+      image: iejalapeno/alpine-srv6:1.0
+      mgmt-ipv4: 172.20.7.102
+      exec:
+        - ip addr add 10.107.1.2/24 dev eth1
+        - ip addr add fc00:0:107:1::2/64 dev eth1
+        - ip route add 10.101.1.0/24 via 10.107.1.1
+        - ip -6 route add default via fc00:0:107:1::1 dev eth1
+
+  links:
+    - endpoints: ["xrd01:Gi0-0-0-0", "h1:eth1"]
+    - endpoints: ["xrd01:Gi0-0-0-1", "xrd02:Gi0-0-0-0"]
+    - endpoints: ["xrd01:Gi0-0-0-2", "xrd05:Gi0-0-0-0"]
+    - endpoints: ["xrd02:Gi0-0-0-1", "xrd03:Gi0-0-0-0"]
+    - endpoints: ["xrd02:Gi0-0-0-2", "xrd06:Gi0-0-0-1"]
+    - endpoints: ["xrd02:Gi0-0-0-3", "xrd06:Gi0-0-0-3"]
+    - endpoints: ["xrd03:Gi0-0-0-1", "xrd04:Gi0-0-0-0"]
+    - endpoints: ["xrd04:Gi0-0-0-1", "xrd07:Gi0-0-0-1"]
+    - endpoints: ["xrd05:Gi0-0-0-1", "xrd04:Gi0-0-0-2"]
+    - endpoints: ["xrd05:Gi0-0-0-2", "xrd06:Gi0-0-0-2"]
+    - endpoints: ["xrd06:Gi0-0-0-0", "xrd07:Gi0-0-0-2"]
+    - endpoints: ["xrd07:Gi0-0-0-0", "h2:eth1"]

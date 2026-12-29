@@ -1,6 +1,7 @@
 ### Clab XRd
 
 The 7-node topology is based on https://github.com/jalapeno/SRv6_dCloud_Lab
+For DDTE testing, use ../ddte/: the same 7-node lab with Linux hosts, Flex-Algo 128 and 129, link delays and the DDTE integration points.
 
 The 22-node topology is a subset of the [clab-sp-core-plus-dc](../clab-sp-core-and-dc/) topology
 
