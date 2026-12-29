@@ -1,6 +1,6 @@
 # DDTE 7-node lab
 
-The 7-node XRd lab from `../xrd/` with what [DDTE](https://github.com/segmentrouting/ddte) needs: two Linux hosts, Flex-Algo 128 and 129, advertised link delays, BMP to GoBMP, the Service Layer API, and SRv6 traffic engineering on the headends. DDTE's quickstart uses it to send a host's traffic over DDTE-computed paths, and later to program SR policies on xrd01 and xrd07.
+A 7-node lab companion for the [DDTE](https://github.com/segmentrouting/ddte) project. This lab features 7 XRd routers, two Linux hosts, Flex-Algo 128 and 129, advertised link delays, BMP to GoBMP, the Service Layer API, and SRv6 traffic engineering on the headends. DDTE's quickstart uses it to send a host's traffic over DDTE-computed paths, and later to program SR policies on xrd01 and xrd07.
 
 ## Topology
 
@@ -19,12 +19,12 @@ r1 is xrd01, r7 is xrd07. The north ring is xrd01–xrd02–xrd03–xrd04–xrd0
 | xrd01–xrd02 | xrd01 Gi0/0/0/1, xrd02 Gi0/0/0/0 | red green | 10 |
 | xrd01–xrd05 | xrd01 Gi0/0/0/2, xrd05 Gi0/0/0/0 | red | 10 |
 | xrd02–xrd03 | xrd02 Gi0/0/0/1, xrd03 Gi0/0/0/0 | red green | 10 |
-| xrd02–xrd06 (1) | xrd02 Gi0/0/0/2, xrd06 Gi0/0/0/1 | red green | 500 |
-| xrd02–xrd06 (2) | xrd02 Gi0/0/0/3, xrd06 Gi0/0/0/3 | red green | 500 |
+| xrd02–xrd06 (1) | xrd02 Gi0/0/0/2, xrd06 Gi0/0/0/1 | red green | 50 |
+| xrd02–xrd06 (2) | xrd02 Gi0/0/0/3, xrd06 Gi0/0/0/3 | red green | 50 |
 | xrd03–xrd04 | xrd03 Gi0/0/0/1, xrd04 Gi0/0/0/0 | red green | 10 |
 | xrd04–xrd07 | xrd04 Gi0/0/0/1, xrd07 Gi0/0/0/1 | red green | 10 |
-| xrd05–xrd04 | xrd05 Gi0/0/0/1, xrd04 Gi0/0/0/2 | red | 500 |
-| xrd05–xrd06 | xrd05 Gi0/0/0/2, xrd06 Gi0/0/0/2 | red | 500 |
+| xrd05–xrd04 | xrd05 Gi0/0/0/1, xrd04 Gi0/0/0/2 | red | 50 |
+| xrd05–xrd06 | xrd05 Gi0/0/0/2, xrd06 Gi0/0/0/2 | red | 50 |
 | xrd06–xrd07 | xrd06 Gi0/0/0/0, xrd07 Gi0/0/0/2 | red green | 10 |
 
 - **Flex-Algo 128** uses delay, include-any **red**. Every core link is red, so 128 can use the whole mesh and prefers the 10us paths (north ring, xrd01–xrd05, xrd06–xrd07).

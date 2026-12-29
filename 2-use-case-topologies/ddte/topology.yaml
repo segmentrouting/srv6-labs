@@ -9,7 +9,7 @@
 #      Flex-Algo 128 (delay, include-any red): all links
 #      Flex-Algo 129 (IGP, include-any green): the rg links
 #      Delays: 10us on the north ring and xrd01-xrd05 / xrd06-xrd07;
-#              500us on xrd02-xrd06 (both), xrd05-xrd04, xrd05-xrd06
+#              50us on xrd02-xrd06 (both), xrd05-xrd04, xrd05-xrd06
 #
 
 name: ddte-7-node
