@@ -1,15 +1,15 @@
 #      Topology
 #
-#                 r2--r3--r4
-#                /  \\  /   \
-#        h1 -- r1     X     r7 -- h2
-#                \   / \\    /
-#                 \_r5__r6_/
+#                   r02--r03--r04
+#                  /   \\  /    \
+#        h1 -- r01       X      r07 -- h2
+#                  \   / \\     /
+#                   \_r05__r06_/
 #
 #      Flex-Algo 128 (delay, include-any red): all links
 #      Flex-Algo 129 (IGP, include-any green): the rg links
-#      Delays: 10us on the north ring and xrd01-xrd05 / xrd06-xrd07;
-#              50us on xrd02-xrd06 (both), xrd05-xrd04, xrd05-xrd06
+#      Delays: 10us on the north ring and r01-r05 / r06-r07;
+#              50us on r02-r06 (both), r05-r04, r05-r06
 #
 
 name: ddte-7-node
@@ -21,47 +21,47 @@ mgmt:
 
 topology:
   nodes:
-    xrd01:
+    r01:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.201
-      startup-config: config/xrd01.cfg
+      startup-config: config/r01.cfg
 
-    xrd02:
+    r02:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.202
-      startup-config: config/xrd02.cfg
+      startup-config: config/r02.cfg
 
-    xrd03:
+    r03:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.203
-      startup-config: config/xrd03.cfg
+      startup-config: config/r03.cfg
 
-    xrd04:
+    r04:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.204
-      startup-config: config/xrd04.cfg
+      startup-config: config/r04.cfg
 
-    xrd05:
+    r05:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.205
-      startup-config: config/xrd05.cfg
+      startup-config: config/r05.cfg
 
-    xrd06:
+    r06:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.206
-      startup-config: config/xrd06.cfg
+      startup-config: config/r06.cfg
 
-    xrd07:
+    r07:
       kind: cisco_xrd
       image: ios-xr/xrd-control-plane:25.4.2
       mgmt-ipv4: 172.20.7.207
-      startup-config: config/xrd07.cfg
+      startup-config: config/r07.cfg
 
     h1:
       kind: linux
@@ -84,15 +84,15 @@ topology:
         - ip -6 route add default via fc00:0:107:1::1 dev eth1
 
   links:
-    - endpoints: ["xrd01:Gi0-0-0-0", "h1:eth1"]
-    - endpoints: ["xrd01:Gi0-0-0-1", "xrd02:Gi0-0-0-0"]
-    - endpoints: ["xrd01:Gi0-0-0-2", "xrd05:Gi0-0-0-0"]
-    - endpoints: ["xrd02:Gi0-0-0-1", "xrd03:Gi0-0-0-0"]
-    - endpoints: ["xrd02:Gi0-0-0-2", "xrd06:Gi0-0-0-1"]
-    - endpoints: ["xrd02:Gi0-0-0-3", "xrd06:Gi0-0-0-3"]
-    - endpoints: ["xrd03:Gi0-0-0-1", "xrd04:Gi0-0-0-0"]
-    - endpoints: ["xrd04:Gi0-0-0-1", "xrd07:Gi0-0-0-1"]
-    - endpoints: ["xrd05:Gi0-0-0-1", "xrd04:Gi0-0-0-2"]
-    - endpoints: ["xrd05:Gi0-0-0-2", "xrd06:Gi0-0-0-2"]
-    - endpoints: ["xrd06:Gi0-0-0-0", "xrd07:Gi0-0-0-2"]
-    - endpoints: ["xrd07:Gi0-0-0-0", "h2:eth1"]
+    - endpoints: ["r01:Gi0-0-0-0", "h1:eth1"]
+    - endpoints: ["r01:Gi0-0-0-1", "r02:Gi0-0-0-0"]
+    - endpoints: ["r01:Gi0-0-0-2", "r05:Gi0-0-0-0"]
+    - endpoints: ["r02:Gi0-0-0-1", "r03:Gi0-0-0-0"]
+    - endpoints: ["r02:Gi0-0-0-2", "r06:Gi0-0-0-1"]
+    - endpoints: ["r02:Gi0-0-0-3", "r06:Gi0-0-0-3"]
+    - endpoints: ["r03:Gi0-0-0-1", "r04:Gi0-0-0-0"]
+    - endpoints: ["r04:Gi0-0-0-1", "r07:Gi0-0-0-1"]
+    - endpoints: ["r05:Gi0-0-0-1", "r04:Gi0-0-0-2"]
+    - endpoints: ["r05:Gi0-0-0-2", "r06:Gi0-0-0-2"]
+    - endpoints: ["r06:Gi0-0-0-0", "r07:Gi0-0-0-2"]
+    - endpoints: ["r07:Gi0-0-0-0", "h2:eth1"]
