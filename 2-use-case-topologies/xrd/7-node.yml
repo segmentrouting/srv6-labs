@@ -66,17 +66,17 @@ topology:
         - ip addr add 10.101.1.2/24 dev eth1
         - ip addr add fc00:0:101:1::2/64 dev eth1
         - ip route add 10.107.1.0/24 via 10.101.1.1
-        - ip -6 route add fc00:0:107:1::/64 via fc00:0:101:1::1
+        - ip -6 route add default via fc00:0:101:1::1 dev eth1
 
     h2:
       kind: linux
       image: iejalapeno/alpine-srv6:1.0
       mgmt-ipv4: 172.20.7.102
       exec:
-        - ip addr add 10.107.1.2/24 dev eth1
-        - ip addr add fc00:0:107:1::2/64 dev eth1
-        - ip route add 10.101.1.0/24 via 10.107.1.1
-        - ip -6 route add fc00:0:101:1::/64 via fc00:0:107:1::1
+       - ip addr add 10.107.1.2/24 dev eth1
+       - ip addr add fc00:0:107:1::2/64 dev eth1
+       - ip route add 10.101.1.0/24 via 10.107.1.1
+       - ip -6 route add default via fc00:0:107:1::1 dev eth1
 
   links:
     - endpoints: ["xrd01:Gi0-0-0-0", "h1:eth1"]
